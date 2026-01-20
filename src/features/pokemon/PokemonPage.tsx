@@ -270,7 +270,7 @@ export default function PokemonPage() {
 
       const pokemonName = formatPokemonName(pokemonData.name);
       setMessage(
-        `Your Pokémon for the day is ${pokemonName}. ${trait.charAt(0).toUpperCase() + trait.slice(1)} — may that be you too!`
+        `Look at what we found — ${pokemonName}!\n${trait.charAt(0).toUpperCase() + trait.slice(1)} — just like you!`
       );
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -309,7 +309,7 @@ export default function PokemonPage() {
           <div className="flex items-center justify-center gap-2 mb-4">
             <Sparkles className="w-8 h-8 text-accent" />
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary">
-              PokeVerse
+              PokéVerse
             </h1>
             <Sparkles className="w-8 h-8 text-accent" />
           </div>
@@ -376,7 +376,7 @@ export default function PokemonPage() {
             {/* Message */}
             {message && (
               <div className="bg-gradient-to-r from-secondary/10 to-accent/10 rounded-2xl p-6 mb-8 border border-secondary/20 animate-fade-in">
-                <p className="text-lg text-foreground leading-relaxed">
+                <p className="text-lg text-foreground leading-relaxed whitespace-pre-line text-center">
                   {message}
                 </p>
               </div>
@@ -495,7 +495,7 @@ export default function PokemonPage() {
               <div className="flex flex-col items-center justify-center py-12">
                 <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
                 <p className="text-muted-foreground">
-                  Discovering Pokémon and Bible verse...
+                  Discovering our Pokémon and Bible verse...
                 </p>
               </div>
             )}
@@ -540,7 +540,7 @@ export default function PokemonPage() {
               ) : (
                 <>
                   <Sparkles className="w-5 h-5 mr-2" />
-                  New PokeVerse!
+                  Another Pokémon and Bible verse!
                 </>
               )}
             </Button>
