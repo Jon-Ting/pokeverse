@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "@/shared/components/ErrorBoundary";
 import { ThemeProvider } from "@/shared/contexts/ThemeContext";
 import PokemonPage from "@/features/pokemon/PokemonPage";
+import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
 
@@ -30,6 +31,7 @@ function App() {
             <ThemeProvider defaultTheme="light">
                 <TooltipProvider>
                     <Toaster />
+                    <Analytics />
                     <SpeedInsights />
                     <Router />
                 </TooltipProvider>
