@@ -88,27 +88,106 @@ This project is a Single Page Application (SPA) and can be easily deployed to st
 
 ```
 .
-├── client/                     # Frontend application code
-│   ├── public/                 # Static assets (images, etc.)
-│   └── src/                    # React source code
-│       ├── App.tsx             # Main application component
-│       ├── index.css           # Global styles
-│       ├── main.tsx            # Entry point for the React app
-│       ├── components/         # Reusable React components
-│       │   └── ui/             # Shadcn/ui components
-│       ├── contexts/           # React Context providers
-│       ├── hooks/              # Custom React hooks
-│       ├── lib/                # Utility functions and external integrations (e.g., bible.ts)
-│       └── pages/              # Page-level components (e.g., Home.tsx, NotFound.tsx)
-├── node_modules/               # Installed pnpm packages
-├── patches/                    # pnpm patches for dependencies
-├── .gitignore                  # Git ignore rules
-├── package.json                # Project dependencies and scripts
-├── pnpm-lock.yaml              # pnpm lock file
-├── README.md                   # Project README
-├── tsconfig.json               # TypeScript configuration
-├── vite.config.ts              # Vite configuration
-└── ...
+├── .git/
+├── .gitignore
+├── .prettierignore
+├── .prettierrc
+├── components.json
+├── index.html
+├── LICENSE
+├── node_modules/
+├── package.json
+├── patches/
+│   └── wouter@3.7.1.patch
+├── pnpm-lock.yaml
+├── public/
+│   └── images/
+│       ├── card-accent.png
+│       └── hero-bg.png
+├── README.md
+├── src/
+│   ├── App.tsx
+│   ├── features/
+│   │   ├── pokemon/
+│   │   │   ├── components/
+│   │   │   │   ├── ExpandableSection.tsx
+│   │   │   │   └── StatBar.tsx
+│   │   │   └── PokemonPage.tsx
+│   │   └── verse/
+│   │       └── api/
+│   │           └── bibleService.ts
+│   ├── index.css
+│   ├── main.tsx
+│   └── shared/
+│       ├── components/
+│       │   ├── ErrorBoundary.tsx
+│       │   └── ui/
+│       │       ├── accordion.tsx
+│       │       ├── alert-dialog.tsx
+│       │       ├── alert.tsx
+│       │       ├── aspect-ratio.tsx
+│       │       ├── avatar.tsx
+│       │       ├── badge.tsx
+│       │       ├── breadcrumb.tsx
+│       │       ├── button-group.tsx
+│       │       ├── button.tsx
+│       │       ├── calendar.tsx
+│       │       ├── card.tsx
+│       │       ├── carousel.tsx
+│       │       ├── checkbox.tsx
+│       │       ├── collapsible.tsx
+│       │       ├── command.tsx
+│       │       ├── context-menu.tsx
+│       │       ├── dialog.tsx
+│       │       ├── drawer.tsx
+│       │       ├── dropdown-menu.tsx
+│       │       ├── empty.tsx
+│       │       ├── field.tsx
+│       │       ├── form.tsx
+│       │       ├── hover-card.tsx
+│       │       ├── input-group.tsx
+│       │       ├── input-otp.tsx
+│       │       ├── input.tsx
+│       │       ├── item.tsx
+│       │       ├── kbd.tsx
+│       │       ├── label.tsx
+│       │       ├── menubar.tsx
+│       │       ├── navigation-menu.tsx
+│       │       ├── pagination.tsx
+│       │       ├── popover.tsx
+│       │       ├── progress.tsx
+│       │       ├── radio-group.tsx
+│       │       ├── resizable.tsx
+│       │       ├── scroll-area.tsx
+│       │       ├── select.tsx
+│       │       ├── separator.tsx
+│       │       ├── sheet.tsx
+│       │       ├── sidebar.tsx
+│       │       ├── skeleton.tsx
+│       │       ├── slider.tsx
+│       │       ├── sonner.tsx
+│       │       ├── spinner.tsx
+│       │       ├── switch.tsx
+│       │       ├── table.tsx
+│       │       ├── tabs.tsx
+│       │       ├── textarea.tsx
+│       │       ├── toggle-group.tsx
+│       │       ├── toggle.tsx
+│       │       └── tooltip.tsx
+│       ├── contexts/
+│       │   └── ThemeContext.tsx
+│       ├── hooks/
+│       │   ├── useComposition.ts
+│       │   ├── useMobile.tsx
+│       │   └── usePersistFn.ts
+│       ├── lib/
+│       │   ├── analytics.ts
+│       │   └── utils.ts
+│       └── pages/
+│           └── NotFound.tsx
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts
 ```
 
 ## Contact
