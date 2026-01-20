@@ -98,7 +98,7 @@ export default function PokemonPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [expandedSections, setExpandedSections] = useState<Set<string>>(() => new Set());
-  const [verseAPI, setVerseAPI] = useState<keyof typeof BIBLE_APIS>('BIBLE_API');
+  const [verseAPI, setVerseAPI] = useState<keyof typeof BIBLE_APIS>("OUR_MANNA");
 
   const toggleExpandedSection = (id: string) => {
     setExpandedSections((prev) => {
@@ -305,13 +305,15 @@ export default function PokemonPage() {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-8">
         {/* Header */}
-        <div className="text-center mb-12 animate-fade-in">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Sparkles className="w-8 h-8 text-accent" />
-            <h1 className="text-5xl md:text-6xl font-serif font-bold text-primary">
-              PokéVerse
-            </h1>
-            <Sparkles className="w-8 h-8 text-accent" />
+        <div className="text-center mb-6 md:mb-2 animate-fade-in">
+          <div className="flex items-center justify-center gap-2 mb-8">
+            <div className="w-[min(90vw,28rem)] h-42 md:h-48 overflow-hidden">
+              <img
+                src="/images/logo-no-bg.png"
+                alt="PokéVerse"
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
           </div>
           <p className="text-lg text-muted-foreground font-light">
             Be inspired by a Pokémon and a Bible verse!
