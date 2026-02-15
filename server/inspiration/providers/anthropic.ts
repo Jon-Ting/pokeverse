@@ -1,6 +1,6 @@
-import { buildInspirationPrompt } from "../prompt";
-import { coerceInspirationResult, parseJsonObjectFromText } from "../parse";
-import type { InspirationPokemon, InspirationResult } from "../types";
+import { buildInspirationPrompt } from "../prompt.js";
+import { coerceInspirationResult, parseJsonObjectFromText } from "../parse.js";
+import type { InspirationPokemon, InspirationResult } from "../types.js";
 
 export async function generateWithAnthropic(args: {
   pokemon: InspirationPokemon;

@@ -1,4 +1,4 @@
-import type { InspirationPokemon } from "./types";
+import type { InspirationPokemon } from "./types.js";
 
 export function buildInspirationPrompt(pokemon: InspirationPokemon): string {
   return `You are helping create inspirational content. Given this Pokémon:

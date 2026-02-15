@@ -2,8 +2,8 @@ import {
     generateInspiration,
     resolveProviderOptionsFromEnv,
     validateProviderModel,
-} from "../server/inspiration/registry";
-import type { InspirationPokemon } from "../server/inspiration/types";
+} from "../server/inspiration/registry.js";
+import type { InspirationPokemon } from "../server/inspiration/types.js";
 
 function sendJson(res: any, statusCode: number, payload: unknown) {
     res.statusCode = statusCode;

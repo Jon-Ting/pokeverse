@@ -1,4 +1,4 @@
-import type { InspirationResult } from "./types";
+import type { InspirationResult } from "./types.js";
 
 export function parseJsonObjectFromText(text: string): unknown {
   const cleanText = String(text)
