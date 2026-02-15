@@ -1,9 +1,9 @@
-import type { ProviderId, ProviderOptions } from "./types";
-import { generateWithAnthropic } from "./providers/anthropic";
-import { generateWithGemini } from "./providers/gemini";
-import { generateWithCohere } from "./providers/cohere";
-import { generateWithOpenAICompatible } from "./providers/openaiCompatible";
-import type { InspirationPokemon, InspirationResult } from "./types";
+import type { ProviderId, ProviderOptions } from "./types.js";
+import { generateWithAnthropic } from "./providers/anthropic.js";
+import { generateWithGemini } from "./providers/gemini.js";
+import { generateWithCohere } from "./providers/cohere.js";
+import { generateWithOpenAICompatible } from "./providers/openaiCompatible.js";
+import type { InspirationPokemon, InspirationResult } from "./types.js";
 
 const DEFAULT_PROVIDER: ProviderId = "fireworks";
 

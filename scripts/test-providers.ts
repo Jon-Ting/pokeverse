@@ -1,11 +1,11 @@
 import {
   generateInspiration,
   ALLOWED_MODELS,
-} from "../server/inspiration/registry";
+} from "../server/inspiration/registry.js";
 import type {
   ProviderId,
   InspirationPokemon,
-} from "../server/inspiration/types";
+} from "../server/inspiration/types.js";
 
 // This list should be kept in sync with the providers from `server/inspiration/registry.ts`
 const supportedProviders: ProviderId[] = [
