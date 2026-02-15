@@ -1,4 +1,4 @@
-import { resolveProviderOptionsFromEnv } from "../../server/inspiration/registry";
+import { resolveProviderOptionsFromEnv } from "../../server/inspiration/registry.js";
 
 function sendJson(res: any, statusCode: number, payload: unknown) {
     res.statusCode = statusCode;
