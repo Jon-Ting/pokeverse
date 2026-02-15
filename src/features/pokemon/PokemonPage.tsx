@@ -40,6 +40,7 @@ interface Pokemon {
 interface BibleVerse {
   text: string;
   reference: string;
+  traits?: string;
 }
 
 /**
@@ -57,31 +58,100 @@ const formatPokemonName = (name: string): string => {
     .replace(/-m$/, " ♂")
     .replace(/-f$/, " ♀")
     .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 };
 
 // Type color mapping
-const typeColors: Record<string, { bg: string; text: string; border: string }> = {
-  fire: { bg: "bg-red-100", text: "text-red-700", border: "border-red-300" },
-  water: { bg: "bg-blue-100", text: "text-blue-700", border: "border-blue-300" },
-  grass: { bg: "bg-green-100", text: "text-green-700", border: "border-green-300" },
-  electric: { bg: "bg-yellow-100", text: "text-yellow-700", border: "border-yellow-300" },
-  ice: { bg: "bg-cyan-100", text: "text-cyan-700", border: "border-cyan-300" },
-  fighting: { bg: "bg-orange-100", text: "text-orange-700", border: "border-orange-300" },
-  poison: { bg: "bg-purple-100", text: "text-purple-700", border: "border-purple-300" },
-  ground: { bg: "bg-amber-100", text: "text-amber-700", border: "border-amber-300" },
-  flying: { bg: "bg-sky-100", text: "text-sky-700", border: "border-sky-300" },
-  psychic: { bg: "bg-pink-100", text: "text-pink-700", border: "border-pink-300" },
-  bug: { bg: "bg-lime-100", text: "text-lime-700", border: "border-lime-300" },
-  rock: { bg: "bg-stone-100", text: "text-stone-700", border: "border-stone-300" },
-  ghost: { bg: "bg-indigo-100", text: "text-indigo-700", border: "border-indigo-300" },
-  dragon: { bg: "bg-violet-100", text: "text-violet-700", border: "border-violet-300" },
-  dark: { bg: "bg-slate-100", text: "text-slate-700", border: "border-slate-300" },
-  steel: { bg: "bg-slate-200", text: "text-slate-800", border: "border-slate-400" },
-  fairy: { bg: "bg-rose-100", text: "text-rose-700", border: "border-rose-300" },
-  normal: { bg: "bg-gray-100", text: "text-gray-700", border: "border-gray-300" },
-};
+const typeColors: Record<string, { bg: string; text: string; border: string }> =
+  {
+    fire: { bg: "bg-red-100", text: "text-red-700", border: "border-red-300" },
+    water: {
+      bg: "bg-blue-100",
+      text: "text-blue-700",
+      border: "border-blue-300",
+    },
+    grass: {
+      bg: "bg-green-100",
+      text: "text-green-700",
+      border: "border-green-300",
+    },
+    electric: {
+      bg: "bg-yellow-100",
+      text: "text-yellow-700",
+      border: "border-yellow-300",
+    },
+    ice: {
+      bg: "bg-cyan-100",
+      text: "text-cyan-700",
+      border: "border-cyan-300",
+    },
+    fighting: {
+      bg: "bg-orange-100",
+      text: "text-orange-700",
+      border: "border-orange-300",
+    },
+    poison: {
+      bg: "bg-purple-100",
+      text: "text-purple-700",
+      border: "border-purple-300",
+    },
+    ground: {
+      bg: "bg-amber-100",
+      text: "text-amber-700",
+      border: "border-amber-300",
+    },
+    flying: {
+      bg: "bg-sky-100",
+      text: "text-sky-700",
+      border: "border-sky-300",
+    },
+    psychic: {
+      bg: "bg-pink-100",
+      text: "text-pink-700",
+      border: "border-pink-300",
+    },
+    bug: {
+      bg: "bg-lime-100",
+      text: "text-lime-700",
+      border: "border-lime-300",
+    },
+    rock: {
+      bg: "bg-stone-100",
+      text: "text-stone-700",
+      border: "border-stone-300",
+    },
+    ghost: {
+      bg: "bg-indigo-100",
+      text: "text-indigo-700",
+      border: "border-indigo-300",
+    },
+    dragon: {
+      bg: "bg-violet-100",
+      text: "text-violet-700",
+      border: "border-violet-300",
+    },
+    dark: {
+      bg: "bg-slate-100",
+      text: "text-slate-700",
+      border: "border-slate-300",
+    },
+    steel: {
+      bg: "bg-slate-200",
+      text: "text-slate-800",
+      border: "border-slate-400",
+    },
+    fairy: {
+      bg: "bg-rose-100",
+      text: "text-rose-700",
+      border: "border-rose-300",
+    },
+    normal: {
+      bg: "bg-gray-100",
+      text: "text-gray-700",
+      border: "border-gray-300",
+    },
+  };
 
 import {
   Select,
@@ -90,18 +160,151 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { BIBLE_APIS, fetchVerse, VERSE_SOURCE_OPTIONS } from "@/features/verse/api/bibleService";
+import {
+  BIBLE_APIS,
+  fetchVerse,
+  fetchVerseByReference,
+  VERSE_SOURCE_OPTIONS,
+} from "@/features/verse/api/bibleService";
+import {
+  fetchLlmDefaults,
+  fetchPokemonInspiration,
+  type LlmProviderId,
+} from "@/features/verse/api/inspirationService";
+
+const LLM_PROVIDER_OPTIONS: Array<{ value: LlmProviderId; label: string }> = [
+  { value: "groq", label: "Groq" },
+  { value: "fireworks", label: "Fireworks" },
+  { value: "cohere", label: "Cohere" },
+  { value: "mistral", label: "Mistral" },
+  { value: "anthropic", label: "Anthropic" },
+  { value: "openai", label: "OpenAI" },
+  { value: "gemini", label: "Google Gemini" },
+  { value: "xai", label: "xAI" },
+  { value: "deepseek", label: "DeepSeek" },
+];
+
+const LLM_MODEL_OPTIONS: Record<
+  LlmProviderId,
+  Array<{ value: string; label: string }>
+> = {
+  groq: [
+    { value: "llama-3.1-8b-instant", label: "llama-3.1-8b-instant" },
+    { value: "llama-3.3-70b-versatile", label: "llama-3.3-70b-versatile" },
+    { value: "openai/gpt-oss-20b", label: "openai/gpt-oss-20b" },
+  ],
+  fireworks: [
+    {
+      value: "accounts/fireworks/models/qwen3-8b",
+      label: "accounts/fireworks/models/qwen3-8b",
+    },
+    {
+      value: "accounts/fireworks/models/deepseek-v3p2",
+      label: "accounts/fireworks/models/deepseek-v3p2",
+    },
+    {
+      value: "accounts/fireworks/models/kimi-k2-instruct-0905",
+      label: "accounts/fireworks/models/kimi-k2-instruct-0905",
+    },
+  ],
+  cohere: [
+    { value: "command-r-08-2024", label: "command-r-08-2024" },
+    { value: "command-r-plus-08-2024", label: "command-r-plus-08-2024" },
+    { value: "command-r7b-12-2024", label: "command-r7b-12-2024" },
+  ],
+  mistral: [
+    { value: "open-mistral-nemo-2407", label: "open-mistral-nemo-2407" },
+    { value: "mistral-small-2503", label: "mistral-small-2503" },
+    { value: "mistral-small-latest", label: "mistral-small-latest" },
+  ],
+  anthropic: [
+    { value: "claude-3-haiku-20240307", label: "claude-3-haiku-20240307" },
+    { value: "claude-3-5-haiku-20241022", label: "claude-3-5-haiku-20241022" },
+    { value: "claude-haiku-4-5-20251001", label: "claude-haiku-4-5-20251001" },
+  ],
+  openai: [
+    { value: "gpt-4o-mini", label: "gpt-4o-mini" },
+    { value: "gpt-4.1-mini", label: "gpt-4.1-mini" },
+    { value: "gpt-4o", label: "gpt-4o" },
+  ],
+  gemini: [
+    { value: "gemini-2.0-flash", label: "gemini-2.0-flash" },
+    { value: "gemini-2.5-flash-lite", label: "gemini-2.5-flash-lite" },
+  ],
+  xai: [
+    { value: "grok-4-fast", label: "grok-4-fast" },
+    { value: "grok-4-fast-reasoning", label: "grok-4-fast-reasoning" },
+  ],
+  deepseek: [
+    { value: "deepseek-chat", label: "deepseek-chat" },
+    { value: "deepseek-v3.2-exp", label: "deepseek-v3.2-exp" },
+    { value: "deepseek-v2", label: "deepseek-v2" },
+  ],
+};
+
+const capitalizeSentenceStart = (input: string): string => {
+  const text = typeof input === "string" ? input.trim() : "";
+  if (!text) {
+    return "";
+  }
+  return text.replace(/^([“"']*)([a-z])/, (_, prefix: string, ch: string) => {
+    return `${prefix}${ch.toUpperCase()}`;
+  });
+};
 
 export default function PokemonPage() {
   const [pokemon, setPokemon] = useState<Pokemon | null>(null);
   const [verse, setVerse] = useState<BibleVerse | null>(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(() => new Set());
-  const [verseAPI, setVerseAPI] = useState<keyof typeof BIBLE_APIS>("OUR_MANNA");
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [verseAPI, setVerseAPI] =
+    useState<keyof typeof BIBLE_APIS>("OUR_MANNA");
+  const [llmProvider, setLlmProvider] = useState<LlmProviderId>("groq");
+  const [llmModel, setLlmModel] = useState<string>(
+    LLM_MODEL_OPTIONS.groq[0].value
+  );
+  const [matchedVerseError, setMatchedVerseError] = useState<string>("");
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchLlmDefaults()
+      .then(defaults => {
+        if (cancelled) {
+          return;
+        }
+        if (
+          defaults.provider in LLM_MODEL_OPTIONS &&
+          Array.isArray(LLM_MODEL_OPTIONS[defaults.provider]) &&
+          LLM_MODEL_OPTIONS[defaults.provider].some(o => o.value === defaults.model)
+        ) {
+          setLlmProvider(defaults.provider);
+          setLlmModel(defaults.model);
+          return;
+        }
+        if (defaults.provider in LLM_MODEL_OPTIONS) {
+          setLlmProvider(defaults.provider);
+          setLlmModel(LLM_MODEL_OPTIONS[defaults.provider][0].value);
+        }
+      })
+      .catch(() => {
+        // If defaults can't be loaded, keep the local fallback (groq + first model).
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!LLM_MODEL_OPTIONS[llmProvider].some(o => o.value === llmModel)) {
+      setLlmModel(LLM_MODEL_OPTIONS[llmProvider][0].value);
+    }
+  }, [llmProvider, llmModel]);
 
   const toggleExpandedSection = (id: string) => {
-    setExpandedSections((prev) => {
+    setExpandedSections(prev => {
       const next = new Set(prev);
       if (next.has(id)) {
         next.delete(id);
@@ -135,6 +338,7 @@ export default function PokemonPage() {
   const fetchPokemon = async (api: keyof typeof BIBLE_APIS) => {
     setLoading(true);
     setExpandedSections(new Set());
+    setMatchedVerseError("");
     try {
       // Fetch random Pokémon
       const randomId = Math.floor(Math.random() * 1025) + 1;
@@ -159,30 +363,49 @@ export default function PokemonPage() {
         )?.flavor_text || "A mysterious Pokémon.";
 
       // Get evolution chain with images
-      let evolution: { from: EvolutionPokemon | undefined; to: EvolutionPokemon[] } = { from: undefined, to: [] };
+      let evolution: {
+        from: EvolutionPokemon | undefined;
+        to: EvolutionPokemon[];
+      } = { from: undefined, to: [] };
       try {
         const evolutionRes = await fetch(speciesData.evolution_chain.url);
         const evolutionData = await evolutionRes.json();
-        
-        const getPokemonImage = async (pokemonName: string): Promise<string> => {
+
+        const getPokemonImage = async (
+          pokemonName: string
+        ): Promise<string> => {
           try {
-            const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonName}`);
+            const res = await fetch(
+              `https://pokeapi.co/api/v2/pokemon/${pokemonName}`
+            );
             const data = await res.json();
-            return data.sprites.other["official-artwork"].front_default || data.sprites.front_default || "";
+            return (
+              data.sprites.other["official-artwork"].front_default ||
+              data.sprites.front_default ||
+              ""
+            );
           } catch {
             return "";
           }
         };
-        
-        const parseEvolution = async (chain: any): Promise<{ from: EvolutionPokemon | undefined; to: EvolutionPokemon[] }> => {
-          const result: { from: EvolutionPokemon | undefined; to: EvolutionPokemon[] } = { from: undefined, to: [] };
+
+        const parseEvolution = async (
+          chain: any
+        ): Promise<{
+          from: EvolutionPokemon | undefined;
+          to: EvolutionPokemon[];
+        }> => {
+          const result: {
+            from: EvolutionPokemon | undefined;
+            to: EvolutionPokemon[];
+          } = { from: undefined, to: [] };
           if (chain.species.name === pokemonData.name) {
             if (chain.evolves_to && chain.evolves_to.length > 0) {
               for (const e of chain.evolves_to) {
                 const image = await getPokemonImage(e.species.name);
                 result.to.push({
                   name: formatPokemonName(e.species.name),
-                  image: image
+                  image: image,
                 });
               }
             }
@@ -192,7 +415,7 @@ export default function PokemonPage() {
                 const image = await getPokemonImage(chain.species.name);
                 result.from = {
                   name: formatPokemonName(chain.species.name),
-                  image: image
+                  image: image,
                 };
                 break;
               }
@@ -204,7 +427,7 @@ export default function PokemonPage() {
           }
           return result;
         };
-        
+
         evolution = await parseEvolution(evolutionData.chain);
       } catch (e) {
         console.log("Could not fetch evolution chain");
@@ -214,8 +437,36 @@ export default function PokemonPage() {
       const type = pokemonData.types[0].type.name;
       const trait = personalityTraits[type] || "unique and special";
 
-      // Select random Bible verse
-      const verseData = await fetchVerse(api);
+      let verseData: { text: string; reference: string } | null = null;
+      let inspiredTraits: string | undefined = undefined;
+
+      if (api === "MATCHED") {
+        try {
+          const inspiration = await fetchPokemonInspiration(
+            {
+              name: formatPokemonName(pokemonData.name),
+              types: pokemonData.types.map((t: any) => t.type.name),
+              description: flavorText.replace(/\f/g, " "),
+              abilities: pokemonData.abilities.map((a: any) => a.ability.name),
+            },
+            { provider: llmProvider, model: llmModel }
+          );
+
+          inspiredTraits = inspiration.traits;
+          verseData = await fetchVerseByReference(inspiration.verse);
+        } catch (e) {
+          console.error("AI inspiration failed, falling back:", e);
+          verseData = null;
+          inspiredTraits = undefined;
+          setMatchedVerseError(
+            "Could not fetch a matched verse. Check your API key and try again."
+          );
+        }
+      }
+
+      if (api !== "MATCHED") {
+        verseData = await fetchVerse(api);
+      }
 
       setPokemon({
         name: formatPokemonName(pokemonData.name),
@@ -224,28 +475,39 @@ export default function PokemonPage() {
           pokemonData.sprites.front_default,
         description: flavorText.replace(/\f/g, " "),
         types: pokemonData.types.map((t: any) => t.type.name),
-        abilities: await Promise.all(pokemonData.abilities.map(async (a: any) => {
-          try {
-            const abilityRes = await fetch(a.ability.url);
-            const abilityData = await abilityRes.json();
-            const description = abilityData.effect_entries.find((e: any) => e.language.name === "en")?.effect || "No description available.";
-            return {
-              name: a.ability.name
-                .split("-")
-                .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(" "),
-              description: description
-            };
-          } catch {
-            return {
-              name: a.ability.name
-                .split("-")
-                .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(" "),
-              description: "No description available."
-            };
-          }
-        })),
+        abilities: await Promise.all(
+          pokemonData.abilities.map(async (a: any) => {
+            try {
+              const abilityRes = await fetch(a.ability.url);
+              const abilityData = await abilityRes.json();
+              const description =
+                abilityData.effect_entries.find(
+                  (e: any) => e.language.name === "en"
+                )?.effect || "No description available.";
+              return {
+                name: a.ability.name
+                  .split("-")
+                  .map(
+                    (word: string) =>
+                      word.charAt(0).toUpperCase() + word.slice(1)
+                  )
+                  .join(" "),
+                description: description,
+              };
+            } catch {
+              return {
+                name: a.ability.name
+                  .split("-")
+                  .map(
+                    (word: string) =>
+                      word.charAt(0).toUpperCase() + word.slice(1)
+                  )
+                  .join(" "),
+                description: "No description available.",
+              };
+            }
+          })
+        ),
         stats: {
           hp: pokemonData.stats[0].base_stat,
           attack: pokemonData.stats[1].base_stat,
@@ -263,6 +525,7 @@ export default function PokemonPage() {
         setVerse({
           text: verseData.text,
           reference: verseData.reference,
+          traits: inspiredTraits ? capitalizeSentenceStart(inspiredTraits) : undefined,
         });
       } else {
         setVerse(null);
@@ -283,9 +546,6 @@ export default function PokemonPage() {
   useEffect(() => {
     fetchPokemon(verseAPI);
   }, [verseAPI]);
-
-
-
 
   return (
     <div className="min-h-screen flex flex-col relative overflow-hidden">
@@ -344,7 +604,7 @@ export default function PokemonPage() {
 
                 {/* Type Badges */}
                 <div className="flex flex-wrap gap-2 justify-center mb-6">
-                  {pokemon.types.map((type) => {
+                  {pokemon.types.map(type => {
                     const colors = typeColors[type] || typeColors.normal;
                     return (
                       <span
@@ -361,15 +621,21 @@ export default function PokemonPage() {
                 <div className="grid grid-cols-3 gap-3 mb-6 text-sm">
                   <div className="bg-secondary/10 rounded-lg p-3">
                     <p className="text-muted-foreground">Height</p>
-                    <p className="font-semibold text-primary">{pokemon.height}m</p>
+                    <p className="font-semibold text-primary">
+                      {pokemon.height}m
+                    </p>
                   </div>
                   <div className="bg-secondary/10 rounded-lg p-3">
                     <p className="text-muted-foreground">Weight</p>
-                    <p className="font-semibold text-primary">{pokemon.weight}kg</p>
+                    <p className="font-semibold text-primary">
+                      {pokemon.weight}kg
+                    </p>
                   </div>
                   <div className="bg-secondary/10 rounded-lg p-3">
                     <p className="text-muted-foreground">Abilities</p>
-                    <p className="font-semibold text-primary">{pokemon.abilities.length}</p>
+                    <p className="font-semibold text-primary">
+                      {pokemon.abilities.length}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -417,15 +683,21 @@ export default function PokemonPage() {
                         key={idx}
                         className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg p-3 border border-primary/20"
                       >
-                        <p className="font-medium text-foreground">{ability.name}</p>
-                        <p className="text-sm text-muted-foreground mt-1">{ability.description}</p>
+                        <p className="font-medium text-foreground">
+                          {ability.name}
+                        </p>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {ability.description}
+                        </p>
                       </div>
                     ))}
                   </div>
                 </ExpandableSection>
 
                 {/* Evolution Section */}
-                {(pokemon.evolution.from || (pokemon.evolution.to && pokemon.evolution.to.length > 0)) && (
+                {(pokemon.evolution.from ||
+                  (pokemon.evolution.to &&
+                    pokemon.evolution.to.length > 0)) && (
                   <ExpandableSection
                     title="🔄 Evolution"
                     id="evolution"
@@ -439,32 +711,41 @@ export default function PokemonPage() {
                             Evolves from:
                           </p>
                           {pokemon.evolution.from.image && (
-                            <img src={pokemon.evolution.from.image} alt={pokemon.evolution.from.name} className="w-16 h-16 object-contain mb-2" />
+                            <img
+                              src={pokemon.evolution.from.image}
+                              alt={pokemon.evolution.from.name}
+                              className="w-16 h-16 object-contain mb-2"
+                            />
                           )}
                           <p className="font-semibold text-foreground">
                             {pokemon.evolution.from.name}
                           </p>
                         </div>
                       )}
-                      {pokemon.evolution.to && pokemon.evolution.to.length > 0 && (
-                        <div>
-                          <p className="text-sm text-muted-foreground mb-2">
-                            Evolves into:
-                          </p>
-                          <div className="space-y-2">
-                            {pokemon.evolution.to.map((evo, idx) => (
-                              <div key={idx}>
-                                {evo.image && (
-                                  <img src={evo.image} alt={evo.name} className="w-16 h-16 object-contain mb-2" />
-                                )}
-                                <p className="font-semibold text-foreground">
-                                  {evo.name}
-                                </p>
-                              </div>
-                            ))}
+                      {pokemon.evolution.to &&
+                        pokemon.evolution.to.length > 0 && (
+                          <div>
+                            <p className="text-sm text-muted-foreground mb-2">
+                              Evolves into:
+                            </p>
+                            <div className="space-y-2">
+                              {pokemon.evolution.to.map((evo, idx) => (
+                                <div key={idx}>
+                                  {evo.image && (
+                                    <img
+                                      src={evo.image}
+                                      alt={evo.name}
+                                      className="w-16 h-16 object-contain mb-2"
+                                    />
+                                  )}
+                                  <p className="font-semibold text-foreground">
+                                    {evo.name}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
                     </div>
                   </ExpandableSection>
                 )}
@@ -482,6 +763,11 @@ export default function PokemonPage() {
                 }}
               >
                 <div className="bg-white/90 backdrop-blur-sm rounded-xl p-6">
+                  {verse.traits && (
+                    <p className="text-sm text-muted-foreground mb-4 italic text-center">
+                      {verse.traits}
+                    </p>
+                  )}
                   <p className="text-lg text-foreground leading-relaxed mb-4 font-serif italic">
                     "{verse.text}"
                   </p>
@@ -508,14 +794,16 @@ export default function PokemonPage() {
                 Bible Verse Source
               </p>
               <Select
-                onValueChange={(value: keyof typeof BIBLE_APIS) => setVerseAPI(value)}
+                onValueChange={(value: keyof typeof BIBLE_APIS) =>
+                  setVerseAPI(value)
+                }
                 defaultValue={verseAPI}
               >
                 <SelectTrigger className="w-[280px] relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
                   <SelectValue placeholder="Bible Verse Source" />
                 </SelectTrigger>
                 <SelectContent>
-                  {VERSE_SOURCE_OPTIONS.map((opt) => (
+                  {VERSE_SOURCE_OPTIONS.map(opt => (
                     <SelectItem
                       key={opt.value}
                       value={opt.value}
@@ -526,6 +814,68 @@ export default function PokemonPage() {
                   ))}
                 </SelectContent>
               </Select>
+
+              {verseAPI === "MATCHED" && (
+                <div className="mt-4 w-[280px] space-y-3">
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground mb-2 text-center">
+                      LLM Provider
+                    </p>
+                    <Select
+                      onValueChange={(value: LlmProviderId) =>
+                        setLlmProvider(value)
+                      }
+                      value={llmProvider}
+                    >
+                      <SelectTrigger className="w-full relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
+                        <SelectValue placeholder="LLM Provider" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {LLM_PROVIDER_OPTIONS.map(opt => (
+                          <SelectItem
+                            key={opt.value}
+                            value={opt.value}
+                            className="justify-center text-center px-8"
+                          >
+                            {opt.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground mb-2 text-center">
+                      LLM Model
+                    </p>
+                    <Select
+                      onValueChange={(value: string) => setLlmModel(value)}
+                      value={llmModel}
+                    >
+                      <SelectTrigger className="w-full relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
+                        <SelectValue placeholder="LLM Model" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {LLM_MODEL_OPTIONS[llmProvider].map(opt => (
+                          <SelectItem
+                            key={opt.value}
+                            value={opt.value}
+                            className="justify-center text-center px-8"
+                          >
+                            {opt.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {matchedVerseError && (
+                    <p className="text-xs text-red-600 text-center">
+                      {matchedVerseError}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Button */}
@@ -561,7 +911,7 @@ export default function PokemonPage() {
             >
               PokeAPI
             </a>
-            {" • "}Bible verses from {" "}
+            {" • "}Bible verses from{" "}
             <a
               href="https://bible-api.com"
               target="_blank"
@@ -570,7 +920,7 @@ export default function PokemonPage() {
             >
               Bible API
             </a>{" "}
-            or {" "}
+            or{" "}
             <a
               href="https://beta.ourmanna.com/api/v1/get"
               target="_blank"

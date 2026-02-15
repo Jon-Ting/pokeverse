@@ -44,15 +44,15 @@
 
 :root {
   /* Christian Turquoise Theme */
-  --primary: oklch(0.50 0.15 195); /* Deep turquoise */
+  --primary: oklch(0.5 0.15 195); /* Deep turquoise */
   --primary-foreground: oklch(0.95 0.01 195);
-  --sidebar-primary: oklch(0.50 0.15 195);
+  --sidebar-primary: oklch(0.5 0.15 195);
   --sidebar-primary-foreground: oklch(0.95 0.01 195);
-  --chart-1: oklch(0.60 0.14 195);
+  --chart-1: oklch(0.6 0.14 195);
   --chart-2: oklch(0.55 0.15 195);
-  --chart-3: oklch(0.50 0.15 195);
+  --chart-3: oklch(0.5 0.15 195);
   --chart-4: oklch(0.45 0.16 195);
-  --chart-5: oklch(0.40 0.17 195);
+  --chart-5: oklch(0.4 0.17 195);
   --radius: 1.2rem;
   --background: oklch(0.98 0.002 195);
   --foreground: oklch(0.25 0.02 195);
@@ -63,8 +63,8 @@
   --secondary: oklch(0.65 0.13 195); /* Soft teal */
   --secondary-foreground: oklch(0.25 0.02 195);
   --muted: oklch(0.92 0.01 195);
-  --muted-foreground: oklch(0.50 0.05 195);
-  --accent: oklch(0.70 0.12 195); /* Bright turquoise */
+  --muted-foreground: oklch(0.5 0.05 195);
+  --accent: oklch(0.7 0.12 195); /* Bright turquoise */
   --accent-foreground: oklch(0.25 0.02 195);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
@@ -95,7 +95,7 @@
   --muted: oklch(0.274 0.006 286.033);
   --muted-foreground: oklch(0.705 0.015 286.067);
   --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
+  --accent-foreground: oklch(0.92 0.005 65);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
@@ -109,7 +109,7 @@
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.85 0.005 65);
   --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.488 0.243 264.376);
 }
@@ -121,16 +121,18 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
-  h1, h2, h3 {
-    font-family: 'Playfair Display', serif;
+  h1,
+  h2,
+  h3 {
+    font-family: "Playfair Display", serif;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
   body {
-    font-family: 'Lato', sans-serif;
+    font-family: "Lato", sans-serif;
   }
   .font-accent {
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-weight: 600;
   }
   button:not(:disabled),
@@ -146,10 +148,7 @@
   }
 }
 
-
-
 @layer components {
-
   /**
 
    * Custom container utility that centers content and adds responsive padding.
@@ -177,7 +176,6 @@
    */
 
   .container {
-
     width: 100%;
 
     margin-left: auto;
@@ -187,73 +185,43 @@
     padding-left: 1rem; /* 16px - mobile padding */
 
     padding-right: 1rem;
-
   }
 
-
-
   .flex {
-
     min-height: 0;
 
     min-width: 0;
-
   }
 
-
-
   @media (min-width: 640px) {
-
     .container {
-
       padding-left: 1.5rem; /* 24px - tablet padding */
 
       padding-right: 1.5rem;
-
     }
-
   }
 
-
-
   @media (min-width: 1024px) {
-
     .container {
-
       padding-left: 2rem; /* 32px - desktop padding */
 
       padding-right: 2rem;
 
       max-width: 1280px; /* Standard content width */
-
     }
-
   }
 
-
-
   [data-slot="collapsible-content"] {
-
     overflow: hidden;
 
     transition: max-height 0.3s ease-out;
-
   }
-
-
 
   [data-slot="collapsible-content"][data-state="closed"] {
-
     max-height: 0;
-
   }
-
-
 
   [data-slot="collapsible-content"][data-state="open"] {
-
     max-height: 9999px; /* Large enough value to accommodate content */
-
   }
-
 }

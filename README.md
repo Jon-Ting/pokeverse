@@ -23,11 +23,11 @@ PokéVerse is a web application designed to bring a moment of inspiration, dedic
 
 ### Features
 
-*   **Pokémon Discovery:** Encounter a new, randomly selected Pokémon with its image, description, types, abilities, stats, and evolution details.
-*   **Inspirational Bible Verse:** Receive a relevant Bible verse, with the option to choose between a random verse or a verse of the day from different APIs.
-*   **Personalized Message:** A unique message that connects the discovered Pokémon's primary type/trait to a positive, reflective insight.
-*   **Interactive UI:** Expandable sections for detailed Pokémon stats, abilities, and evolution chains.
-*   **Responsive Design:** Optimized for both desktop and mobile viewing.
+- **Pokémon Discovery:** Encounter a new, randomly selected Pokémon with its image, description, types, abilities, stats, and evolution details.
+- **Inspirational Bible Verse:** Receive a relevant Bible verse, with the option to choose between a random verse or a verse of the day from different APIs.
+- **Personalized Message:** A unique message that connects the discovered Pokémon's primary type/trait to a positive, reflective insight.
+- **Interactive UI:** Expandable sections for detailed Pokémon stats, abilities, and evolution chains.
+- **Responsive Design:** Optimized for both desktop and mobile viewing.
 
 ### Design Philosophy
 
@@ -35,21 +35,21 @@ Christian Turquoise Spirituality: Ethereal, layered translucency with soft turqu
 
 ## Technologies Used
 
-*   **Frontend Framework:** React (with Vite)
-*   **Styling:** Tailwind CSS
-*   **UI Components:** Radix UI, shadcn/ui
-*   **Routing:** Wouter
-*   **State Management:** React Hooks (`useState`, `useEffect`)
-*   **API Integration:** Fetch API (for PokeAPI and Bible APIs)
-*   **Language:** TypeScript
-*   **Package Manager:** pnpm
+- **Frontend Framework:** React (with Vite)
+- **Styling:** Tailwind CSS
+- **UI Components:** Radix UI, shadcn/ui
+- **Routing:** Wouter
+- **State Management:** React Hooks (`useState`, `useEffect`)
+- **API Integration:** Fetch API (for PokeAPI and Bible APIs)
+- **Language:** TypeScript
+- **Package Manager:** pnpm
 
 ## Getting Started
 
 ### Prerequisites
 
-*   Node.js (LTS version recommended)
-*   pnpm
+- Node.js (LTS version recommended)
+- pnpm
 
 ### Installation
 
@@ -72,6 +72,15 @@ pnpm run dev
 ```
 
 This will start the development server, usually accessible at `http://localhost:3000`.
+
+### AI-powered “Pokémon → Bible verse” matching (optional)
+
+This project can (optionally) ask an LLM provider (Anthropic, OpenAI, Gemini, Cohere, Mistral, DeepSeek, Groq, Fireworks, or xAI) to pick a Bible verse reference that best matches the current Pokémon’s traits, then fetch the verse text from `bible-api.com`.
+
+- Create a local `.env` file (do **not** commit it) using `.env.example` as a template.
+- Set `LLM_PROVIDER` and `LLM_MODEL`.
+- Set the matching API key for your chosen provider (see `.env.example`).
+- Restart `pnpm run dev`.
 
 ## Deployment
 
