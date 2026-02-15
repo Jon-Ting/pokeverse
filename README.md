@@ -82,16 +82,25 @@ This project can (optionally) ask an LLM provider (Anthropic, OpenAI, Gemini, Co
 - Set the matching API key for your chosen provider (see `.env.example`).
 - Restart `pnpm run dev`.
 
+Notes:
+- In **development**, you can optionally pick the provider/model from the UI.
+- In **production deployments**, the server always uses `LLM_PROVIDER` / `LLM_MODEL` and **ignores** any client-supplied provider/model overrides.
+
 ## Deployment
 
-This project is a Single Page Application (SPA) and can be easily deployed to static site hosting platforms.
+This project is a Single Page Application (SPA).
+
+- If you only use the non-AI verse sources (not “Matched”), you can deploy as a **static site**.
+- If you want “Matched” to work in production, deploy somewhere that supports **server-side code** (this repo includes Vercel-style functions under `api/`).
 
 1.  **Build the project:**
     ```bash
     pnpm run build
     ```
     This will generate the production-ready static files in the `dist` directory.
-2.  **Deploy `dist` folder:** Upload the contents of the `dist` folder to your preferred static site hosting service (e.g., Vercel, Netlify, GitHub Pages, Cloudflare Pages).
+2.  **Deploy:**
+    - **Static hosting**: upload `dist`.
+    - **Vercel (recommended for “Matched”)**: deploy the repo and set the environment variables from `.env.example` (at minimum `LLM_PROVIDER`, `LLM_MODEL`, and the corresponding provider API key).
 
 ## Project Structure
 

@@ -33,15 +33,13 @@ export async function generateWithCohere(args: {
   const text = data?.text ?? "";
   const parsed = parseJsonObjectFromText(text);
   const result = coerceInspirationResult(parsed);
-  console.info("[llm] cohere response", {
-    model: args.model,
-    traits: result?.traits ?? null,
-    verse: result?.verse ?? null,
-  });
   if (!result) {
+    console.warn("[llm] cohere invalid", {
+      model: args.model,
+    });
     throw new Error("Cohere returned an invalid JSON payload.");
   }
-  console.info("[llm] cohere parsed", { model: args.model, ...result });
+  console.info("[llm] cohere ok", { model: args.model, ...result });
 
   return result;
 }

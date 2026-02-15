@@ -12,7 +12,7 @@ import {
 } from "./server/inspiration/registry";
 import type { InspirationPokemon } from "./server/inspiration/types";
 
-function inspirationApiPlugin(env: Record<string, string>): Plugin {
+function inspirationApiPlugin(env: Record<string, string>, mode: string): Plugin {
   return {
     name: "pokeverse-inspiration-api",
     configureServer(server) {
@@ -28,9 +28,25 @@ function inspirationApiPlugin(env: Record<string, string>): Plugin {
 
         const mergedEnv = { ...process.env, ...env } as NodeJS.ProcessEnv;
         const optionsFromEnv = resolveProviderOptionsFromEnv(mergedEnv);
+        const allowOverrides =
+          mode !== "production" &&
+          (typeof env.ALLOW_LLM_OVERRIDES !== "string" ||
+            env.ALLOW_LLM_OVERRIDES.trim() !== "false");
+        const overrideToken =
+          typeof env.LLM_OVERRIDE_TOKEN === "string"
+            ? env.LLM_OVERRIDE_TOKEN.trim()
+            : "";
+        const overrideTokenHeader =
+          typeof req.headers["x-llm-override-token"] === "string"
+            ? req.headers["x-llm-override-token"].trim()
+            : "";
 
         if (req.method === "GET" && pathname === "/options") {
-          return sendJson(200, optionsFromEnv);
+          return sendJson(200, {
+            ...optionsFromEnv,
+            allowOverrides,
+            overrideTokenRequired: Boolean(overrideToken),
+          });
         }
 
         if (pathname !== "/" && pathname !== "") {
@@ -82,13 +98,28 @@ function inspirationApiPlugin(env: Record<string, string>): Plugin {
             typeof body?.provider === "string" ? body.provider.trim() : "";
           const modelRaw =
             typeof body?.model === "string" ? body.model.trim() : "";
-          const options =
-            providerRaw || modelRaw
-              ? {
-                  provider: (providerRaw || optionsFromEnv.provider) as any,
-                  model: modelRaw || optionsFromEnv.model,
-                }
-              : optionsFromEnv;
+          const wantsOverride = Boolean(providerRaw || modelRaw);
+          const canOverride =
+            wantsOverride &&
+            allowOverrides &&
+            (!overrideToken || overrideTokenHeader === overrideToken);
+
+          if (wantsOverride && !canOverride) {
+            console.info("[api] /api/inspiration override ignored", {
+              reason: !allowOverrides
+                ? "overrides-disabled"
+                : overrideToken
+                  ? "missing-or-invalid-token"
+                  : "unknown",
+            });
+          }
+
+          const options = canOverride
+            ? {
+                provider: (providerRaw || optionsFromEnv.provider) as any,
+                model: modelRaw || optionsFromEnv.model,
+              }
+            : optionsFromEnv;
 
           const invalid = validateProviderModel(options as any);
           if (invalid) {
@@ -159,7 +190,7 @@ export default defineConfig(({ mode }) => {
     react(),
     tailwindcss(),
     jsxLocPlugin(),
-    inspirationApiPlugin(env),
+    inspirationApiPlugin(env, mode),
   ];
 
   return {

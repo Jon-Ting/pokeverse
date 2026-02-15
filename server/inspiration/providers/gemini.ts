@@ -46,14 +46,12 @@ export async function generateWithGemini(args: {
       .join("") ?? "";
   const parsed = parseJsonObjectFromText(text);
   const result = coerceInspirationResult(parsed);
-  console.info("[llm] gemini response", {
-    model: args.model,
-    traits: result?.traits ?? null,
-    verse: result?.verse ?? null,
-  });
   if (!result) {
+    console.warn("[llm] gemini invalid", {
+      model: args.model,
+    });
     throw new Error("Gemini returned an invalid JSON payload.");
   }
-  console.info("[llm] gemini parsed", { model: args.model, ...result });
+  console.info("[llm] gemini ok", { model: args.model, ...result });
   return result;
 }

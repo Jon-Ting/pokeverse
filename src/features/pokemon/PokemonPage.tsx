@@ -267,8 +267,13 @@ export default function PokemonPage() {
     LLM_MODEL_OPTIONS.groq[0].value
   );
   const [matchedVerseError, setMatchedVerseError] = useState<string>("");
+  const llmChooserEnabled =
+    import.meta.env.DEV || import.meta.env.VITE_ENABLE_LLM_CHOOSER === "true";
 
   useEffect(() => {
+    if (!llmChooserEnabled) {
+      return;
+    }
     let cancelled = false;
     fetchLlmDefaults()
       .then(defaults => {
@@ -295,7 +300,7 @@ export default function PokemonPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [llmChooserEnabled]);
 
   useEffect(() => {
     if (!LLM_MODEL_OPTIONS[llmProvider].some(o => o.value === llmModel)) {
@@ -449,7 +454,7 @@ export default function PokemonPage() {
               description: flavorText.replace(/\f/g, " "),
               abilities: pokemonData.abilities.map((a: any) => a.ability.name),
             },
-            { provider: llmProvider, model: llmModel }
+            llmChooserEnabled ? { provider: llmProvider, model: llmModel } : undefined
           );
 
           inspiredTraits = inspiration.traits;
@@ -817,57 +822,61 @@ export default function PokemonPage() {
 
               {verseAPI === "MATCHED" && (
                 <div className="mt-4 w-[280px] space-y-3">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground mb-2 text-center">
-                      LLM Provider
-                    </p>
-                    <Select
-                      onValueChange={(value: LlmProviderId) =>
-                        setLlmProvider(value)
-                      }
-                      value={llmProvider}
-                    >
-                      <SelectTrigger className="w-full relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
-                        <SelectValue placeholder="LLM Provider" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {LLM_PROVIDER_OPTIONS.map(opt => (
-                          <SelectItem
-                            key={opt.value}
-                            value={opt.value}
-                            className="justify-center text-center px-8"
-                          >
-                            {opt.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  {llmChooserEnabled && (
+                    <>
+                      <div>
+                        <p className="text-xs font-medium text-muted-foreground mb-2 text-center">
+                          LLM Provider
+                        </p>
+                        <Select
+                          onValueChange={(value: LlmProviderId) =>
+                            setLlmProvider(value)
+                          }
+                          value={llmProvider}
+                        >
+                          <SelectTrigger className="w-full relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
+                            <SelectValue placeholder="LLM Provider" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {LLM_PROVIDER_OPTIONS.map(opt => (
+                              <SelectItem
+                                key={opt.value}
+                                value={opt.value}
+                                className="justify-center text-center px-8"
+                              >
+                                {opt.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
 
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground mb-2 text-center">
-                      LLM Model
-                    </p>
-                    <Select
-                      onValueChange={(value: string) => setLlmModel(value)}
-                      value={llmModel}
-                    >
-                      <SelectTrigger className="w-full relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
-                        <SelectValue placeholder="LLM Model" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {LLM_MODEL_OPTIONS[llmProvider].map(opt => (
-                          <SelectItem
-                            key={opt.value}
-                            value={opt.value}
-                            className="justify-center text-center px-8"
-                          >
-                            {opt.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                      <div>
+                        <p className="text-xs font-medium text-muted-foreground mb-2 text-center">
+                          LLM Model
+                        </p>
+                        <Select
+                          onValueChange={(value: string) => setLlmModel(value)}
+                          value={llmModel}
+                        >
+                          <SelectTrigger className="w-full relative justify-center [&_[data-slot=select-value]]:w-full [&_[data-slot=select-value]]:justify-center [&_[data-slot=select-value]]:text-center [&_svg]:absolute [&_svg]:right-3">
+                            <SelectValue placeholder="LLM Model" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {LLM_MODEL_OPTIONS[llmProvider].map(opt => (
+                              <SelectItem
+                                key={opt.value}
+                                value={opt.value}
+                                className="justify-center text-center px-8"
+                              >
+                                {opt.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </>
+                  )}
 
                   {matchedVerseError && (
                     <p className="text-xs text-red-600 text-center">

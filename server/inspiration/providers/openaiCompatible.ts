@@ -36,15 +36,13 @@ export async function generateWithOpenAICompatible(args: {
   const text = data?.choices?.[0]?.message?.content ?? "";
   const parsed = parseJsonObjectFromText(text);
   const result = coerceInspirationResult(parsed);
-  console.info(`[llm] ${args.providerLabel} response`, {
-    model: args.model,
-    traits: result?.traits ?? null,
-    verse: result?.verse ?? null,
-  });
   if (!result) {
+    console.warn(`[llm] ${args.providerLabel} invalid`, {
+      model: args.model,
+    });
     throw new Error(`${args.providerLabel} returned an invalid JSON payload.`);
   }
-  console.info(`[llm] ${args.providerLabel} parsed`, {
+  console.info(`[llm] ${args.providerLabel} ok`, {
     model: args.model,
     ...result,
   });

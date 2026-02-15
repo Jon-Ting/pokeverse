@@ -34,15 +34,13 @@ export async function generateWithAnthropic(args: {
   const text = data?.content?.find((c: any) => c?.type === "text")?.text ?? "";
   const parsed = parseJsonObjectFromText(text);
   const result = coerceInspirationResult(parsed);
-  console.info("[llm] anthropic response", {
-    model: args.model,
-    traits: result?.traits ?? null,
-    verse: result?.verse ?? null,
-  });
   if (!result) {
+    console.warn("[llm] anthropic invalid", {
+      model: args.model,
+    });
     throw new Error("Anthropic returned an invalid JSON payload.");
   }
-  console.info("[llm] anthropic parsed", { model: args.model, ...result });
+  console.info("[llm] anthropic ok", { model: args.model, ...result });
 
   return result;
 }
