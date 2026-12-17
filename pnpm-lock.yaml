@@ -199,8 +199,8 @@ importers:
         specifier: ^10.4.20
         version: 10.4.21(postcss@8.5.10)
       baseline-browser-mapping:
-        specifier: ^2.9.15
-        version: 2.9.15
+        specifier: ^2.11.0
+        version: 2.11.0
       dotenv:
         specifier: ^17.3.1
         version: 17.3.1
@@ -1529,8 +1529,9 @@ packages:
   axios@1.20.0:
     resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
 
-  baseline-browser-mapping@2.9.15:
-    resolution: {integrity: sha512-kX8h7K2srmDyYnXRIppo4AH/wYgzWVCs+eKr3RusRSQ5PvRYoEFmR/I0PbdTjKFAoKqp5+kbxnNTFO9jOfSVJg==}
+  baseline-browser-mapping@2.11.0:
+    resolution: {integrity: sha512-oCu2wfipvX3AePSgmOuKkIywOu+8n9psz7hXYmk56ghpu3+7KzNIBopaOs4c9BrtdnTtW30unG9GTfHo7EwERQ==}
+    engines: {node: '>=6.0.0'}
     hasBin: true
 
   browserslist@4.26.3:
@@ -3566,11 +3567,11 @@ snapshots:
       - debug
       - supports-color
 
-  baseline-browser-mapping@2.9.15: {}
+  baseline-browser-mapping@2.11.0: {}
 
   browserslist@4.26.3:
     dependencies:
-      baseline-browser-mapping: 2.9.15
+      baseline-browser-mapping: 2.11.0
       caniuse-lite: 1.0.30001748
       electron-to-chromium: 1.5.232
       node-releases: 2.0.23
