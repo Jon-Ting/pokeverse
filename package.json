@@ -76,7 +76,7 @@
     "baseline-browser-mapping": "^2.9.15",
     "dotenv": "^17.3.1",
     "esbuild": "^0.25.0",
-    "pnpm": "^10.28.2",
+    "pnpm": "^10.34.5",
     "postcss": "^8.5.10",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.3.0",
